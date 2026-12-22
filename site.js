@@ -11,13 +11,13 @@ const SITE = {
   university: "",
   instructor: "",
 
-  // photo: put the picture in assets/team/ and write its name, example "assets/team/anas.jpg"
-  // contact: an email or a link (GitHub, LinkedIn)
+  // contact: an email or a link (GitHub, LinkedIn). Leave empty to hide it.
+  // photo is optional: put a picture in assets/team/ and write "assets/team/name.jpg"
   team: [
-    { name: "Yahya Abualasab",      role: "UI/UX design and Godot UI",        photo: "", contact: "" },
-    { name: "Eman Mohammad Rayan",  role: "Gameplay mechanics and GDScript",  photo: "", contact: "" },
-    { name: "Zaid",                 role: "Multiplayer networking",           photo: "", contact: "" },
-    { name: "aRR0w",                role: "AI integration",                   photo: "", contact: "" },
-    { name: "Anas Assi",            role: "Advanced level design",            photo: "", contact: "" },
+    { name: "Nemeh Abu Issa",  role: "AI integration",                   photo: "", contact: "nemeh.abuissa23@gmail.com" },
+    { name: "Eman Rayan",      role: "Gameplay mechanics and GDScript",  photo: "", contact: "" },
+    { name: "Zaid Khalil",     role: "Multiplayer networking",           photo: "", contact: "" },
+    { name: "Yahya Abualasab", role: "UI/UX design and Godot UI",        photo: "", contact: "" },
+    { name: "Anas Assi",       role: "Advanced level design",            photo: "", contact: "" },
   ],
 };

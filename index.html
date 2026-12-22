@@ -75,8 +75,8 @@ kbd{font:700 16px Rajdhani,sans-serif;border:2px solid currentColor;padding:1px 
 .why{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}
 
 .team{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:38px}
-.ph{width:100%;aspect-ratio:4/5;object-fit:cover;background:#1b2437;display:grid;place-items:center;font:700 44px Orbitron,sans-serif;color:var(--yellow);margin-bottom:14px}
-.team p{color:var(--soft)}
+.ph{width:100%;aspect-ratio:4/5;object-fit:cover;background:#1b2437;margin-bottom:14px}
+.team article{background:var(--panel);padding:26px 22px}.team h3{color:var(--yellow);font-size:26px}.team p{color:var(--soft)}
 #challenges{background:#101725}
 .ch{margin-top:30px}
 .ch article{display:grid;grid-template-columns:4fr 4fr 5fr;gap:14px 36px;padding:26px 0;border-top:1px solid var(--line)}
@@ -181,14 +181,13 @@ if(!repo&&location.hostname.endsWith('.github.io')){
 if(repo)for(const [id,file] of [['win',SITE.windowsFile],['win2',SITE.windowsFile],['mac',SITE.macFile],['mac2',SITE.macFile]])
   $(id).href=`https://github.com/${repo}/releases/latest/download/${file}`;
 $('src').href=SITE.sourceRepo;
-$('course').textContent=[SITE.courseName,SITE.university,SITE.instructor].filter(Boolean).join(', ')||'Course name: to be added';
+$('course').textContent=[SITE.courseName,SITE.university,SITE.instructor].filter(Boolean).join(', ');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 for(const m of SITE.team){
   const a=el('article');
-  const initials=()=>el('div',m.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),'ph');
-  if(m.photo){const i=el('img','','ph');i.alt=m.name;i.onerror=()=>i.replaceWith(initials());i.src=m.photo;a.append(i)}else a.append(initials());
+  if(m.photo){const i=el('img','','ph');i.alt=m.name;i.onerror=()=>i.remove();i.src=m.photo;a.append(i)}
   a.append(el('h3',m.name),el('p',m.role));$('people').append(a);
-  if(m.contact){const li=el('li'),l=el('a',m.name);l.href=m.contact.includes('@')&&!m.contact.startsWith('http')?'mailto:'+m.contact:m.contact;li.append(l);$('contacts').append(li)}
+  if(m.contact){const li=el('li'),l=el('a',m.contact.includes('@')?m.contact:m.name);l.href=m.contact.includes('@')&&!m.contact.startsWith('http')?'mailto:'+m.contact:m.contact;li.append(l);$('contacts').append(li)}
 }
 if(!$('contacts').children.length)$('contacts').append(el('li','Team contacts: to be added'));
 }
